@@ -103,7 +103,12 @@ class DashboardPage extends StatelessWidget {
               icon: Icons.inventory_2_outlined,
               title: 'Daftar Produk',
               subtitle: 'Lihat produk dan harga',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ProductsPage()),
+                );
+              },
             ),
             _MenuCard(
               icon: Icons.receipt_long_outlined,
