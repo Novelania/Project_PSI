@@ -158,72 +158,80 @@ class _ProductsPageState extends State<ProductsPage> {
                       final stock = product['stock'] as int;
                       final quantity = cart[product['id'].toString()] ?? 0;
 
-                      return Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
+                      return Material(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        child: InkWell(
                           borderRadius: BorderRadius.circular(16),
-                        ),
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Container(
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: AppColors.latte.withValues(alpha: 0.3),
-                                  borderRadius: BorderRadius.circular(12),
+                          onTap: stock <= quantity
+                              ? null
+                              : () => addToCart(product),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.latte.withValues(
+                                        alpha: 0.3,
+                                      ),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Icon(
+                                      Icons.coffee,
+                                      size: 55,
+                                      color: AppColors.mocha,
+                                    ),
+                                  ),
                                 ),
-                                child: const Icon(
-                                  Icons.coffee,
-                                  size: 55,
-                                  color: AppColors.mocha,
+                                const SizedBox(height: 10),
+                                Text(
+                                  product['name'].toString(),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              product['name'].toString(),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              formatPrice(product['price'] as int),
-                              style: const TextStyle(
-                                color: AppColors.mocha,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              'Stok: $stock',
-                              style: const TextStyle(
-                                color: AppColors.grey,
-                                fontSize: 12,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            SizedBox(
-                              width: double.infinity,
-                              height: 36,
-                              child: ElevatedButton(
-                                onPressed: stock <= quantity
-                                    ? null
-                                    : () => addToCart(product),
-                                style: ElevatedButton.styleFrom(
-                                  padding: EdgeInsets.zero,
+                                const SizedBox(height: 4),
+                                Text(
+                                  formatPrice(product['price'] as int),
+                                  style: const TextStyle(
+                                    color: AppColors.mocha,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                                child: Text(
-                                  quantity > 0
-                                      ? 'Tambah ($quantity)'
-                                      : 'Tambah',
+                                Text(
+                                  'Stok: $stock',
+                                  style: const TextStyle(
+                                    color: AppColors.grey,
+                                    fontSize: 12,
+                                  ),
                                 ),
-                              ),
+                                const SizedBox(height: 8),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 36,
+                                  child: ElevatedButton(
+                                    onPressed: stock <= quantity
+                                        ? null
+                                        : () => addToCart(product),
+                                    style: ElevatedButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                    ),
+                                    child: Text(
+                                      quantity > 0
+                                          ? 'Tambah ($quantity)'
+                                          : 'Tambah',
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       );
                     },
