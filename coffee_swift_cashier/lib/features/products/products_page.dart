@@ -180,10 +180,37 @@ class _ProductsPageState extends State<ProductsPage> {
                                       ),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
-                                    child: const Icon(
-                                      Icons.coffee,
-                                      size: 55,
-                                      color: AppColors.mocha,
+
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.network(
+                                        product['imageUrl'].toString(),
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                        fit: BoxFit.cover,
+                                        loadingBuilder:
+                                            (context, child, progress) {
+                                              if (progress == null)
+                                                return child;
+
+                                              return const Center(
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      color: AppColors.mocha,
+                                                    ),
+                                              );
+                                            },
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                              return const Center(
+                                                child: Icon(
+                                                  Icons.broken_image_outlined,
+                                                  size: 50,
+                                                  color: AppColors.grey,
+                                                ),
+                                              );
+                                            },
+                                      ),
                                     ),
                                   ),
                                 ),

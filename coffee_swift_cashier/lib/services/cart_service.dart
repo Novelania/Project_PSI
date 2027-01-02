@@ -6,6 +6,7 @@ class CartService {
       'category': 'Coffee',
       'price': 18000,
       'stock': 48,
+      'imageUrl': 'https://images.unsplash.com/photo-1777878176922-130222ceb11f?auto=format&fit=crop&w=700&q=85',
     },
     {
       'id': 'P002',
@@ -13,6 +14,7 @@ class CartService {
       'category': 'Coffee',
       'price': 15000,
       'stock': 40,
+      'imageUrl': 'https://images.unsplash.com/photo-1558557019-051d86ef616f?auto=format&fit=crop&w=700&q=85',
     },
     {
       'id': 'P003',
@@ -20,6 +22,7 @@ class CartService {
       'category': 'Coffee',
       'price': 20000,
       'stock': 35,
+      'imageUrl': 'https://images.unsplash.com/photo-1646239280962-ff46bb1a6914?auto=format&fit=crop&w=700&q=85',
     },
     {
       'id': 'P004',
@@ -27,6 +30,7 @@ class CartService {
       'category': 'Non Coffee',
       'price': 22000,
       'stock': 30,
+      'imageUrl': 'https://images.unsplash.com/photo-1791980225878-7082caf3a23b?auto=format&fit=crop&w=700&q=85',
     },
     {
       'id': 'P005',
@@ -34,6 +38,7 @@ class CartService {
       'category': 'Non Coffee',
       'price': 21000,
       'stock': 25,
+      'imageUrl': 'https://images.unsplash.com/photo-1550247611-e651810312fe?auto=format&fit=crop&w=700&q=85',
     },
     {
       'id': 'P006',
@@ -41,6 +46,7 @@ class CartService {
       'category': 'Coffee',
       'price': 23000,
       'stock': 20,
+      'imageUrl': 'https://images.unsplash.com/photo-1790877740709-00398163c8ca?auto=format&fit=crop&w=700&q=85',
     },
   ];
 
