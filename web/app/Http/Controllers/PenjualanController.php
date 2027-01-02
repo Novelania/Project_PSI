@@ -2,84 +2,99 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DetailPenjualan;
 use App\Models\Penjualan;
-use App\Models\Produk;
+use App\Models\Pengguna;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-class DetailPenjualanController extends Controller
+class PenjualanController extends Controller
 {
     public function index(): View
     {
-        $details = DetailPenjualan::with(['penjualan', 'produk'])
+        $penjualans = Penjualan::with('pengguna')
+            ->orderByDesc('tanggal_penjualan')
             ->orderByDesc('id')
             ->get();
 
-        return view('detail_penjualan.index', compact('details'));
+        return view('penjualan.index', compact('penjualans'));
     }
 
     public function create(): View
     {
-        $penjualans = Penjualan::orderByDesc('tanggal_penjualan')
-            ->orderByDesc('id')
-            ->get();
-        $produks = Produk::orderBy('nama')->get();
+        $penggunas = Pengguna::orderBy('nama')->get();
 
-        return view('detail_penjualan.create', compact('penjualans', 'produks'));
+        return view('penjualan.create', compact('penggunas'));
     }
 
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'id_penjualan' => ['required', 'exists:penjualan,id'],
-            'id_produk' => ['required', 'exists:produk,id'],
-            'jumlah' => ['required', 'integer', 'min:1'],
-            'harga' => ['required', 'numeric', 'min:0'],
+            'no_faktur' => ['required', 'string', 'max:50'],
+            'tanggal_penjualan' => ['required', 'date'],
+            'id_pengguna' => ['nullable', 'integer'],
+            'no_meja' => ['nullable', 'string', 'max:20'],
             'subtotal' => ['required', 'numeric', 'min:0'],
+            'diskon' => ['nullable', 'numeric', 'min:0'],
+            'total' => ['required', 'numeric', 'min:0'],
+            'metode_bayar' => ['required', 'string', 'max:30'],
+            'status' => ['required', 'string', 'max:30'],
+            'status_pesanan' => ['required', 'string', 'max:30'],
         ]);
 
-        DetailPenjualan::create($validated);
+        $validated['diskon'] = $validated['diskon'] ?? 0;
+
+        Penjualan::create($validated);
 
         return redirect()
-            ->route('detail-penjualan.index')
-            ->with('success', 'Detail penjualan berhasil ditambahkan.');
+            ->route('penjualan.index')
+            ->with('success', 'Data penjualan berhasil ditambahkan.');
     }
 
-    public function edit(DetailPenjualan $detailPenjualan): View
+    public function show(Penjualan $penjualan): View
     {
-        $penjualans = Penjualan::orderByDesc('tanggal_penjualan')
-            ->orderByDesc('id')
-            ->get();
-        $produks = Produk::orderBy('nama')->get();
+        $penjualan->load(['pengguna', 'detailPenjualan.produk']);
 
-        return view('detail_penjualan.edit', compact('detailPenjualan', 'penjualans', 'produks'));
+        return view('penjualan.show', compact('penjualan'));
     }
 
-    public function update(Request $request, DetailPenjualan $detailPenjualan): RedirectResponse
+    public function edit(Penjualan $penjualan): View
+    {
+        $penggunas = Pengguna::orderBy('nama')->get();
+
+        return view('penjualan.edit', compact('penjualan', 'penggunas'));
+    }
+
+    public function update(Request $request, Penjualan $penjualan): RedirectResponse
     {
         $validated = $request->validate([
-            'id_penjualan' => ['required', 'exists:penjualan,id'],
-            'id_produk' => ['required', 'exists:produk,id'],
-            'jumlah' => ['required', 'integer', 'min:1'],
-            'harga' => ['required', 'numeric', 'min:0'],
+            'no_faktur' => ['required', 'string', 'max:50'],
+            'tanggal_penjualan' => ['required', 'date'],
+            'id_pengguna' => ['nullable', 'integer'],
+            'no_meja' => ['nullable', 'string', 'max:20'],
             'subtotal' => ['required', 'numeric', 'min:0'],
+            'diskon' => ['nullable', 'numeric', 'min:0'],
+            'total' => ['required', 'numeric', 'min:0'],
+            'metode_bayar' => ['required', 'string', 'max:30'],
+            'status' => ['required', 'string', 'max:30'],
+            'status_pesanan' => ['required', 'string', 'max:30'],
         ]);
 
-        $detailPenjualan->update($validated);
+        $validated['diskon'] = $validated['diskon'] ?? 0;
+
+        $penjualan->update($validated);
 
         return redirect()
-            ->route('detail-penjualan.index')
-            ->with('success', 'Detail penjualan berhasil diperbarui.');
+            ->route('penjualan.index')
+            ->with('success', 'Data penjualan berhasil diperbarui.');
     }
 
-    public function destroy(DetailPenjualan $detailPenjualan): RedirectResponse
+    public function destroy(Penjualan $penjualan): RedirectResponse
     {
-        $detailPenjualan->delete();
+        $penjualan->delete();
 
         return redirect()
-            ->route('detail-penjualan.index')
-            ->with('success', 'Detail penjualan berhasil dihapus.');
+            ->route('penjualan.index')
+            ->with('success', 'Data penjualan berhasil dihapus.');
     }
 }
