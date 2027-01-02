@@ -2,73 +2,84 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Pengguna;
+use App\Models\DetailPenjualan;
 use App\Models\Penjualan;
+use App\Models\Produk;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-class PenjualanController extends Controller
+class DetailPenjualanController extends Controller
 {
     public function index(): View
     {
-        $penjualans = Penjualan::with('pengguna')
-            ->latest()
+        $details = DetailPenjualan::with(['penjualan', 'produk'])
+            ->orderByDesc('id')
             ->get();
 
-        return view('penjualan.index', compact('penjualans'));
+        return view('detail_penjualan.index', compact('details'));
     }
 
     public function create(): View
     {
-        $penggunas = Pengguna::orderBy('nama')->get();
+        $penjualans = Penjualan::orderByDesc('tanggal_penjualan')
+            ->orderByDesc('id')
+            ->get();
+        $produks = Produk::orderBy('nama')->get();
 
-        return view('penjualan.create', compact('penggunas'));
+        return view('detail_penjualan.create', compact('penjualans', 'produks'));
     }
 
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'id_pengguna' => ['nullable', 'exists:pengguna,id'],
-            'tanggal' => ['required', 'date'],
-            'total' => ['required', 'numeric', 'min:0'],
+            'id_penjualan' => ['required', 'exists:penjualan,id'],
+            'id_produk' => ['required', 'exists:produk,id'],
+            'jumlah' => ['required', 'integer', 'min:1'],
+            'harga' => ['required', 'numeric', 'min:0'],
+            'subtotal' => ['required', 'numeric', 'min:0'],
         ]);
 
-        Penjualan::create($validated);
+        DetailPenjualan::create($validated);
 
         return redirect()
-            ->route('penjualan.index')
-            ->with('success', 'Penjualan berhasil ditambahkan.');
+            ->route('detail-penjualan.index')
+            ->with('success', 'Detail penjualan berhasil ditambahkan.');
     }
 
-    public function edit(Penjualan $penjualan): View
+    public function edit(DetailPenjualan $detailPenjualan): View
     {
-        $penggunas = Pengguna::orderBy('nama')->get();
+        $penjualans = Penjualan::orderByDesc('tanggal_penjualan')
+            ->orderByDesc('id')
+            ->get();
+        $produks = Produk::orderBy('nama')->get();
 
-        return view('penjualan.edit', compact('penjualan', 'penggunas'));
+        return view('detail_penjualan.edit', compact('detailPenjualan', 'penjualans', 'produks'));
     }
 
-    public function update(Request $request, Penjualan $penjualan): RedirectResponse
+    public function update(Request $request, DetailPenjualan $detailPenjualan): RedirectResponse
     {
         $validated = $request->validate([
-            'id_pengguna' => ['nullable', 'exists:pengguna,id'],
-            'tanggal' => ['required', 'date'],
-            'total' => ['required', 'numeric', 'min:0'],
+            'id_penjualan' => ['required', 'exists:penjualan,id'],
+            'id_produk' => ['required', 'exists:produk,id'],
+            'jumlah' => ['required', 'integer', 'min:1'],
+            'harga' => ['required', 'numeric', 'min:0'],
+            'subtotal' => ['required', 'numeric', 'min:0'],
         ]);
 
-        $penjualan->update($validated);
+        $detailPenjualan->update($validated);
 
         return redirect()
-            ->route('penjualan.index')
-            ->with('success', 'Penjualan berhasil diperbarui.');
+            ->route('detail-penjualan.index')
+            ->with('success', 'Detail penjualan berhasil diperbarui.');
     }
 
-    public function destroy(Penjualan $penjualan): RedirectResponse
+    public function destroy(DetailPenjualan $detailPenjualan): RedirectResponse
     {
-        $penjualan->delete();
+        $detailPenjualan->delete();
 
         return redirect()
-            ->route('penjualan.index')
-            ->with('success', 'Penjualan berhasil dihapus.');
+            ->route('detail-penjualan.index')
+            ->with('success', 'Detail penjualan berhasil dihapus.');
     }
 }

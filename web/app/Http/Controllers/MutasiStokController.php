@@ -13,7 +13,8 @@ class MutasiStokController extends Controller
     public function index(): View
     {
         $mutasis = MutasiStok::with('produk')
-            ->latest()
+            ->orderByDesc('dibuat_pada')
+            ->orderByDesc('id')
             ->get();
 
         return view('mutasi_stok.index', compact('mutasis'));
@@ -30,10 +31,13 @@ class MutasiStokController extends Controller
     {
         $validated = $request->validate([
             'id_produk' => ['required', 'exists:produk,id'],
-            'jenis' => ['required', 'in:masuk,keluar'],
-            'jumlah' => ['required', 'integer', 'min:1'],
-            'keterangan' => ['nullable', 'string', 'max:255'],
+            'jenis' => ['required', 'string'],
+            'jumlah' => ['required', 'integer'],
+            'catatan' => ['nullable', 'string', 'max:255'],
+            'dibuat_pada' => ['nullable', 'date'],
         ]);
+
+        $validated['dibuat_pada'] = $validated['dibuat_pada'] ?? now();
 
         MutasiStok::create($validated);
 
@@ -53,9 +57,10 @@ class MutasiStokController extends Controller
     {
         $validated = $request->validate([
             'id_produk' => ['required', 'exists:produk,id'],
-            'jenis' => ['required', 'in:masuk,keluar'],
-            'jumlah' => ['required', 'integer', 'min:1'],
-            'keterangan' => ['nullable', 'string', 'max:255'],
+            'jenis' => ['required', 'string'],
+            'jumlah' => ['required', 'integer'],
+            'catatan' => ['nullable', 'string', 'max:255'],
+            'dibuat_pada' => ['nullable', 'date'],
         ]);
 
         $mutasiStok->update($validated);

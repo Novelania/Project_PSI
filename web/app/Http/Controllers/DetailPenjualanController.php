@@ -14,7 +14,7 @@ class DetailPenjualanController extends Controller
     public function index(): View
     {
         $details = DetailPenjualan::with(['penjualan', 'produk'])
-            ->latest()
+            ->orderByDesc('id')
             ->get();
 
         return view('detail_penjualan.index', compact('details'));
@@ -22,7 +22,9 @@ class DetailPenjualanController extends Controller
 
     public function create(): View
     {
-        $penjualans = Penjualan::latest()->get();
+        $penjualans = Penjualan::orderByDesc('tanggal_penjualan')
+            ->orderByDesc('id')
+            ->get();
         $produks = Produk::orderBy('nama')->get();
 
         return view('detail_penjualan.create', compact('penjualans', 'produks'));
@@ -34,7 +36,7 @@ class DetailPenjualanController extends Controller
             'id_penjualan' => ['required', 'exists:penjualan,id'],
             'id_produk' => ['required', 'exists:produk,id'],
             'jumlah' => ['required', 'integer', 'min:1'],
-            'harga_satuan' => ['required', 'numeric', 'min:0'],
+            'harga' => ['required', 'numeric', 'min:0'],
             'subtotal' => ['required', 'numeric', 'min:0'],
         ]);
 
@@ -47,7 +49,9 @@ class DetailPenjualanController extends Controller
 
     public function edit(DetailPenjualan $detailPenjualan): View
     {
-        $penjualans = Penjualan::latest()->get();
+        $penjualans = Penjualan::orderByDesc('tanggal_penjualan')
+            ->orderByDesc('id')
+            ->get();
         $produks = Produk::orderBy('nama')->get();
 
         return view('detail_penjualan.edit', compact('detailPenjualan', 'penjualans', 'produks'));
@@ -59,7 +63,7 @@ class DetailPenjualanController extends Controller
             'id_penjualan' => ['required', 'exists:penjualan,id'],
             'id_produk' => ['required', 'exists:produk,id'],
             'jumlah' => ['required', 'integer', 'min:1'],
-            'harga_satuan' => ['required', 'numeric', 'min:0'],
+            'harga' => ['required', 'numeric', 'min:0'],
             'subtotal' => ['required', 'numeric', 'min:0'],
         ]);
 

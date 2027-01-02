@@ -10,8 +10,10 @@ use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('dashboard');
 });
+
+Route::view('/dashboard', 'dashboard')->name('dashboard');
 
 Route::resource('kategori', KategoriController::class);
 Route::resource('pemasok', PemasokController::class);
